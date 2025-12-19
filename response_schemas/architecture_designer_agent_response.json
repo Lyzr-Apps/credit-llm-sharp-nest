@@ -1,0 +1,160 @@
+{
+  "agent_name": "Architecture Designer Agent",
+  "agent_id": "69453e2a8c35493b7de6ec5b",
+  "agent_purpose": "analyzer",
+  "description": "Generates optimal agent architecture with agent types, knowledge bases, tools, and model recommendations based on problem statement analysis",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "agents": [
+        {
+          "name": "string",
+          "type": "string",
+          "description": "string",
+          "tools": [
+            "any"
+          ]
+        }
+      ],
+      "knowledge_bases": [
+        {
+          "name": "string",
+          "description": "string",
+          "estimated_size": "string"
+        }
+      ],
+      "tools": [
+        "string"
+      ],
+      "sessions_per_day": "number",
+      "queries_per_session": "number",
+      "model_recommendations": {
+        "primary_model": "string",
+        "reasoning": "string"
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "agents": [
+        {
+          "name": "Support Manager Agent",
+          "type": "Manager",
+          "description": "Handles routing of user inquiries, escalates complex requests, and coordinates sub-agent responses.",
+          "tools": []
+        },
+        {
+          "name": "Product Inquiry Agent",
+          "type": "Sub-agent",
+          "description": "Specialized in answering questions related to products, features, and specifications by referencing the product knowledge base.",
+          "tools": [
+            "search_knowledge_base",
+            "semantic_search"
+          ]
+        },
+        {
+          "name": "Policy Inquiry Agent",
+          "type": "Sub-agent",
+          "description": "Handles questions related to company policies, terms, shipping, returns, and privacy by consulting the policy knowledge base.",
+          "tools": [
+            "search_knowledge_base",
+            "semantic_search"
+          ]
+        }
+      ],
+      "knowledge_bases": [
+        {
+          "name": "Product Knowledge Base",
+          "description": "Comprehensive repository of all product-related information, including descriptions, specifications, pricing, and FAQs.",
+          "estimated_size": "1000-5000 documents"
+        },
+        {
+          "name": "Policy Knowledge Base",
+          "description": "Centralized collection of documents outlining company policies, including terms, return policies, shipping, data privacy, and support procedures.",
+          "estimated_size": "200-800 documents"
+        }
+      ],
+      "tools": [
+        "search_knowledge_base",
+        "semantic_search",
+        "session_tracking"
+      ],
+      "sessions_per_day": 500,
+      "queries_per_session": 3,
+      "model_recommendations": {
+        "primary_model": "GPT-3.5 Turbo",
+        "reasoning": "Cost-effective for high-volume, multi-turn conversations; strong performance on retrieval-augmented tasks; suitable for customer support scenarios requiring accuracy and natural language understanding."
+      }
+    },
+    "metadata": {
+      "agent_name": "Architecture Designer Agent",
+      "timestamp": "2024-06-10T14:35:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "agents": [
+        {
+          "name": "Support Manager Agent",
+          "type": "Manager",
+          "description": "Handles routing of user inquiries, escalates complex requests, and coordinates sub-agent responses.",
+          "tools": []
+        },
+        {
+          "name": "Product Inquiry Agent",
+          "type": "Sub-agent",
+          "description": "Specialized in answering questions related to products, features, and specifications by referencing the product knowledge base.",
+          "tools": [
+            "search_knowledge_base",
+            "semantic_search"
+          ]
+        },
+        {
+          "name": "Policy Inquiry Agent",
+          "type": "Sub-agent",
+          "description": "Handles questions related to company policies, terms, shipping, returns, and privacy by consulting the policy knowledge base.",
+          "tools": [
+            "search_knowledge_base",
+            "semantic_search"
+          ]
+        }
+      ],
+      "knowledge_bases": [
+        {
+          "name": "Product Knowledge Base",
+          "description": "Comprehensive repository of all product-related information, including descriptions, specifications, pricing, and FAQs.",
+          "estimated_size": "1000-5000 documents"
+        },
+        {
+          "name": "Policy Knowledge Base",
+          "description": "Centralized collection of documents outlining company policies, including terms, return policies, shipping, data privacy, and support procedures.",
+          "estimated_size": "200-800 documents"
+        }
+      ],
+      "tools": [
+        "search_knowledge_base",
+        "semantic_search",
+        "session_tracking"
+      ],
+      "sessions_per_day": 500,
+      "queries_per_session": 3,
+      "model_recommendations": {
+        "primary_model": "GPT-3.5 Turbo",
+        "reasoning": "Cost-effective for high-volume, multi-turn conversations; strong performance on retrieval-augmented tasks; suitable for customer support scenarios requiring accuracy and natural language understanding."
+      }
+    },
+    "metadata": {
+      "agent_name": "Architecture Designer Agent",
+      "timestamp": "2024-06-10T14:35:00Z"
+    }
+  },
+  "test_timestamp": "2025-12-19T12:00:32.571154",
+  "test_passed": true
+}

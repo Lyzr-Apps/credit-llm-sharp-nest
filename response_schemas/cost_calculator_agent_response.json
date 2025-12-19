@@ -1,0 +1,205 @@
+{
+  "agent_name": "Cost Calculator Agent",
+  "agent_id": "69453e33d9c1eef9bdbd3cf1",
+  "agent_purpose": "calculator",
+  "description": "Calculates total credit costs with itemized breakdown including creation costs, runtime costs, and model inference costs with optimization tips",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "cost_breakdown": {
+        "creation_costs": {
+          "agents": "number",
+          "knowledge_bases": "number",
+          "tools": "number",
+          "total": "number"
+        },
+        "runtime_costs": {
+          "kb_storage": "number",
+          "tool_usage": "number",
+          "total": "number"
+        },
+        "model_costs": {
+          "estimated_monthly_tokens": "number",
+          "estimated_monthly_cost": "number"
+        },
+        "total_monthly": "number",
+        "daily_average": "number"
+      },
+      "itemized_breakdown": [
+        {
+          "component": "string",
+          "quantity": "number",
+          "unit_cost": "number",
+          "total": "number",
+          "category": "string"
+        }
+      ],
+      "optimization_tips": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "cost_breakdown": {
+        "creation_costs": {
+          "agents": 2000,
+          "knowledge_bases": 500,
+          "tools": 15000,
+          "total": 17500
+        },
+        "runtime_costs": {
+          "kb_storage": 500,
+          "tool_usage": 15000,
+          "total": 15500
+        },
+        "model_costs": {
+          "estimated_monthly_tokens": 1500000,
+          "estimated_monthly_cost": 60
+        },
+        "total_monthly": 30560,
+        "daily_average": 1018.67
+      },
+      "itemized_breakdown": [
+        {
+          "component": "Agent Creation",
+          "quantity": 2,
+          "unit_cost": 1000,
+          "total": 2000,
+          "category": "creation_costs"
+        },
+        {
+          "component": "Knowledge Base Creation",
+          "quantity": 1,
+          "unit_cost": 500,
+          "total": 500,
+          "category": "creation_costs"
+        },
+        {
+          "component": "Tool Creation (Gmail, Slack, Sheets)",
+          "quantity": 3,
+          "unit_cost": 5000,
+          "total": 15000,
+          "category": "creation_costs"
+        },
+        {
+          "component": "Knowledge Base Monthly Storage (Medium, 5GB)",
+          "quantity": 5,
+          "unit_cost": 100,
+          "total": 500,
+          "category": "runtime_costs"
+        },
+        {
+          "component": "Tool Usage Monthly (Gmail, Slack, Sheets)",
+          "quantity": 3,
+          "unit_cost": 5000,
+          "total": 15000,
+          "category": "runtime_costs"
+        },
+        {
+          "component": "Estimated Model Inference Costs",
+          "quantity": 1500000,
+          "unit_cost": 4e-05,
+          "total": 60,
+          "category": "model_costs"
+        }
+      ],
+      "optimization_tips": [
+        "Evaluate if all tools need to be enabled for every agent; disabling unused tools will reduce monthly tool usage costs.",
+        "If feasible, reduce knowledge base size to 'Small' (1GB) to cut storage costs from 500 to 100 credits per month.",
+        "Optimize prompts and responses to minimize average token usage per query, directly lowering model inference costs.",
+        "Monitor usage and scale down agents or sessions during low-demand periods to further reduce recurring expenses."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Cost Calculator Agent",
+      "timestamp": "2024-06-15T18:32:12Z"
+    }
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "cost_breakdown": {
+        "creation_costs": {
+          "agents": 2000,
+          "knowledge_bases": 500,
+          "tools": 15000,
+          "total": 17500
+        },
+        "runtime_costs": {
+          "kb_storage": 500,
+          "tool_usage": 15000,
+          "total": 15500
+        },
+        "model_costs": {
+          "estimated_monthly_tokens": 1500000,
+          "estimated_monthly_cost": 60
+        },
+        "total_monthly": 30560,
+        "daily_average": 1018.67
+      },
+      "itemized_breakdown": [
+        {
+          "component": "Agent Creation",
+          "quantity": 2,
+          "unit_cost": 1000,
+          "total": 2000,
+          "category": "creation_costs"
+        },
+        {
+          "component": "Knowledge Base Creation",
+          "quantity": 1,
+          "unit_cost": 500,
+          "total": 500,
+          "category": "creation_costs"
+        },
+        {
+          "component": "Tool Creation (Gmail, Slack, Sheets)",
+          "quantity": 3,
+          "unit_cost": 5000,
+          "total": 15000,
+          "category": "creation_costs"
+        },
+        {
+          "component": "Knowledge Base Monthly Storage (Medium, 5GB)",
+          "quantity": 5,
+          "unit_cost": 100,
+          "total": 500,
+          "category": "runtime_costs"
+        },
+        {
+          "component": "Tool Usage Monthly (Gmail, Slack, Sheets)",
+          "quantity": 3,
+          "unit_cost": 5000,
+          "total": 15000,
+          "category": "runtime_costs"
+        },
+        {
+          "component": "Estimated Model Inference Costs",
+          "quantity": 1500000,
+          "unit_cost": 4e-05,
+          "total": 60,
+          "category": "model_costs"
+        }
+      ],
+      "optimization_tips": [
+        "Evaluate if all tools need to be enabled for every agent; disabling unused tools will reduce monthly tool usage costs.",
+        "If feasible, reduce knowledge base size to 'Small' (1GB) to cut storage costs from 500 to 100 credits per month.",
+        "Optimize prompts and responses to minimize average token usage per query, directly lowering model inference costs.",
+        "Monitor usage and scale down agents or sessions during low-demand periods to further reduce recurring expenses."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Cost Calculator Agent",
+      "timestamp": "2024-06-15T18:32:12Z"
+    }
+  },
+  "test_timestamp": "2025-12-19T12:00:41.150306",
+  "test_passed": true
+}

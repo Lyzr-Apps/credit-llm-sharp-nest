@@ -1,0 +1,68 @@
+{
+  "agent_name": "Architecture Designer Agent",
+  "agent_id": "69453e2a8c35493b7de6ec5b",
+  "test_message": "Customer support chatbot with knowledge base that handles inquiries about products and policies",
+  "expected_purpose": "analyzer",
+  "timestamp": "2025-12-19T12:00:32.569771",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "agents": [
+        {
+          "name": "Support Manager Agent",
+          "type": "Manager",
+          "description": "Handles routing of user inquiries, escalates complex requests, and coordinates sub-agent responses.",
+          "tools": []
+        },
+        {
+          "name": "Product Inquiry Agent",
+          "type": "Sub-agent",
+          "description": "Specialized in answering questions related to products, features, and specifications by referencing the product knowledge base.",
+          "tools": [
+            "search_knowledge_base",
+            "semantic_search"
+          ]
+        },
+        {
+          "name": "Policy Inquiry Agent",
+          "type": "Sub-agent",
+          "description": "Handles questions related to company policies, terms, shipping, returns, and privacy by consulting the policy knowledge base.",
+          "tools": [
+            "search_knowledge_base",
+            "semantic_search"
+          ]
+        }
+      ],
+      "knowledge_bases": [
+        {
+          "name": "Product Knowledge Base",
+          "description": "Comprehensive repository of all product-related information, including descriptions, specifications, pricing, and FAQs.",
+          "estimated_size": "1000-5000 documents"
+        },
+        {
+          "name": "Policy Knowledge Base",
+          "description": "Centralized collection of documents outlining company policies, including terms, return policies, shipping, data privacy, and support procedures.",
+          "estimated_size": "200-800 documents"
+        }
+      ],
+      "tools": [
+        "search_knowledge_base",
+        "semantic_search",
+        "session_tracking"
+      ],
+      "sessions_per_day": 500,
+      "queries_per_session": 3,
+      "model_recommendations": {
+        "primary_model": "GPT-3.5 Turbo",
+        "reasoning": "Cost-effective for high-volume, multi-turn conversations; strong performance on retrieval-augmented tasks; suitable for customer support scenarios requiring accuracy and natural language understanding."
+      }
+    },
+    "metadata": {
+      "agent_name": "Architecture Designer Agent",
+      "timestamp": "2024-06-10T14:35:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"agents\": [\n      {\n        \"name\": \"Support Manager Agent\",\n        \"type\": \"Manager\",\n        \"description\": \"Handles routing of user inquiries, escalates complex requests, and coordinates sub-agent responses.\",\n        \"tools\": []\n      },\n      {\n        \"name\": \"Product Inquiry Agent\",\n        \"type\": \"Sub-agent\",\n        \"description\": \"Specialized in answering questions related to products, features, and specifications by referencing the product knowledge base.\",\n        \"tools\": [\"search_knowledge_base\", \"semantic_search\"]\n      },\n      {\n        \"name\": \"Policy Inquiry Agent\",\n        \"type\": \"Sub-agent\",\n        \"description\": \"Handles questions related to company policies, terms, shipping, returns, and privacy by consulting the policy knowledge base.\",\n        \"tools\": [\"search_knowledge_base\", \"semantic_search\"]\n      }\n    ],\n    \"knowledge_bases\": [\n      {\n        \"name\": \"Product Knowledge Base\",\n        \"description\": \"Comprehensive repository of all product-related information, including descriptions, specifications, pricing, and FAQs.\",\n        \"estimated_size\": \"1000-5000 documents\"\n      },\n      {\n        \"name\": \"Policy Knowledge Base\",\n        \"description\": \"Centralized collection of documents outlining company policies, including terms, return policies, shipping, data privacy, and support procedures.\",\n        \"estimated_size\": \"200-800 documents\"\n      }\n    ],\n    \"tools\": [\"search_knowledge_base\", \"semantic_search\", \"session_tracking\"],\n    \"sessions_per_day\": 500,\n    \"queries_per_session\": 3,\n    \"model_recommendations\": {\n      \"primary_model\": \"GPT-3.5 Turbo\",\n      \"reasoning\": \"Cost-effective for high-volume, multi-turn conversations; strong performance on retrieval-augmented tasks; suitable for customer support scenarios requiring accuracy and natural language understanding.\"\n    }\n  },\n  \"metadata\": {\n    \"agent_name\": \"Architecture Designer Agent\",\n    \"timestamp\": \"2024-06-10T14:35:00Z\"\n  }\n}"
+}

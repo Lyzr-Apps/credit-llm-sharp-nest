@@ -1,0 +1,88 @@
+{
+  "agent_name": "Cost Calculator Agent",
+  "agent_id": "69453e33d9c1eef9bdbd3cf1",
+  "test_message": "Calculate costs for: 2 agents, 1 knowledge base (medium size), 3 tools (Gmail, Slack, Sheets), 100 daily sessions, 5 queries per session",
+  "expected_purpose": "calculator",
+  "timestamp": "2025-12-19T12:00:41.149581",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "cost_breakdown": {
+        "creation_costs": {
+          "agents": 2000,
+          "knowledge_bases": 500,
+          "tools": 15000,
+          "total": 17500
+        },
+        "runtime_costs": {
+          "kb_storage": 500,
+          "tool_usage": 15000,
+          "total": 15500
+        },
+        "model_costs": {
+          "estimated_monthly_tokens": 1500000,
+          "estimated_monthly_cost": 60
+        },
+        "total_monthly": 30560,
+        "daily_average": 1018.67
+      },
+      "itemized_breakdown": [
+        {
+          "component": "Agent Creation",
+          "quantity": 2,
+          "unit_cost": 1000,
+          "total": 2000,
+          "category": "creation_costs"
+        },
+        {
+          "component": "Knowledge Base Creation",
+          "quantity": 1,
+          "unit_cost": 500,
+          "total": 500,
+          "category": "creation_costs"
+        },
+        {
+          "component": "Tool Creation (Gmail, Slack, Sheets)",
+          "quantity": 3,
+          "unit_cost": 5000,
+          "total": 15000,
+          "category": "creation_costs"
+        },
+        {
+          "component": "Knowledge Base Monthly Storage (Medium, 5GB)",
+          "quantity": 5,
+          "unit_cost": 100,
+          "total": 500,
+          "category": "runtime_costs"
+        },
+        {
+          "component": "Tool Usage Monthly (Gmail, Slack, Sheets)",
+          "quantity": 3,
+          "unit_cost": 5000,
+          "total": 15000,
+          "category": "runtime_costs"
+        },
+        {
+          "component": "Estimated Model Inference Costs",
+          "quantity": 1500000,
+          "unit_cost": 4e-05,
+          "total": 60,
+          "category": "model_costs"
+        }
+      ],
+      "optimization_tips": [
+        "Evaluate if all tools need to be enabled for every agent; disabling unused tools will reduce monthly tool usage costs.",
+        "If feasible, reduce knowledge base size to 'Small' (1GB) to cut storage costs from 500 to 100 credits per month.",
+        "Optimize prompts and responses to minimize average token usage per query, directly lowering model inference costs.",
+        "Monitor usage and scale down agents or sessions during low-demand periods to further reduce recurring expenses."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Cost Calculator Agent",
+      "timestamp": "2024-06-15T18:32:12Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"cost_breakdown\": {\n      \"creation_costs\": {\n        \"agents\": 2000,\n        \"knowledge_bases\": 500,\n        \"tools\": 15000,\n        \"total\": 17500\n      },\n      \"runtime_costs\": {\n        \"kb_storage\": 500,\n        \"tool_usage\": 15000,\n        \"total\": 15500\n      },\n      \"model_costs\": {\n        \"estimated_monthly_tokens\": 1500000,\n        \"estimated_monthly_cost\": 60\n      },\n      \"total_monthly\": 30560,\n      \"daily_average\": 1018.67\n    },\n    \"itemized_breakdown\": [\n      {\n        \"component\": \"Agent Creation\",\n        \"quantity\": 2,\n        \"unit_cost\": 1000,\n        \"total\": 2000,\n        \"category\": \"creation_costs\"\n      },\n      {\n        \"component\": \"Knowledge Base Creation\",\n        \"quantity\": 1,\n        \"unit_cost\": 500,\n        \"total\": 500,\n        \"category\": \"creation_costs\"\n      },\n      {\n        \"component\": \"Tool Creation (Gmail, Slack, Sheets)\",\n        \"quantity\": 3,\n        \"unit_cost\": 5000,\n        \"total\": 15000,\n        \"category\": \"creation_costs\"\n      },\n      {\n        \"component\": \"Knowledge Base Monthly Storage (Medium, 5GB)\",\n        \"quantity\": 5,\n        \"unit_cost\": 100,\n        \"total\": 500,\n        \"category\": \"runtime_costs\"\n      },\n      {\n        \"component\": \"Tool Usage Monthly (Gmail, Slack, Sheets)\",\n        \"quantity\": 3,\n        \"unit_cost\": 5000,\n        \"total\": 15000,\n        \"category\": \"runtime_costs\"\n      },\n      {\n        \"component\": \"Estimated Model Inference Costs\",\n        \"quantity\": 1500000,\n        \"unit_cost\": 0.00004,\n        \"total\": 60,\n        \"category\": \"model_costs\"\n      }\n    ],\n    \"optimization_tips\": [\n      \"Evaluate if all tools need to be enabled for every agent; disabling unused tools will reduce monthly tool usage costs.\",\n      \"If feasible, reduce knowledge base size to 'Small' (1GB) to cut storage costs from 500 to 100 credits per month.\",\n      \"Optimize prompts and responses to minimize average token usage per query, directly lowering model inference costs.\",\n      \"Monitor usage and scale down agents or sessions during low-demand periods to further reduce recurring expenses.\"\n    ]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Cost Calculator Agent\",\n    \"timestamp\": \"2024-06-15T18:32:12Z\"\n  }\n}"
+}

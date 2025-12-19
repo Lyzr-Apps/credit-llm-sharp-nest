@@ -1,0 +1,110 @@
+{
+  "agent_name": "Credit Estimation Coordinator",
+  "agent_id": "69453e3c78787390cded8083",
+  "test_message": "Estimate credits needed for: Customer support chatbot with knowledge base, 100 daily sessions, 5 queries per session, using GPT-4.1",
+  "expected_purpose": "manager",
+  "timestamp": "2025-12-19T12:01:32.530870",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "architecture_summary": {
+        "agent_count": 3,
+        "knowledge_base_count": 1,
+        "tools_count": 4,
+        "sessions_per_day": 100,
+        "queries_per_session": 5
+      },
+      "cost_breakdown": {
+        "creation_costs": {
+          "agents": 3000,
+          "knowledge_bases": 500,
+          "tools": 4000,
+          "total": 7500
+        },
+        "runtime_costs": {
+          "kb_storage": 500,
+          "tool_usage": 20000,
+          "total": 20500
+        },
+        "model_costs": {
+          "estimated_monthly_tokens": 1500000,
+          "estimated_monthly_cost": 675
+        },
+        "total_monthly": 21175,
+        "daily_average": 705.83
+      },
+      "itemized_breakdown": [
+        {
+          "component": "Agent creation",
+          "quantity": 3,
+          "unit_cost": 1000,
+          "total": 3000,
+          "category": "creation"
+        },
+        {
+          "component": "Knowledge base creation",
+          "quantity": 1,
+          "unit_cost": 500,
+          "total": 500,
+          "category": "creation"
+        },
+        {
+          "component": "Tool integration",
+          "quantity": 4,
+          "unit_cost": 1000,
+          "total": 4000,
+          "category": "creation"
+        },
+        {
+          "component": "Knowledge base monthly storage (Medium: 5GB)",
+          "quantity": 5,
+          "unit_cost": 100,
+          "total": 500,
+          "category": "runtime"
+        },
+        {
+          "component": "Monthly tool usage",
+          "quantity": 4,
+          "unit_cost": 5000,
+          "total": 20000,
+          "category": "runtime"
+        },
+        {
+          "component": "API calls (1 credit per 1000 tokens)",
+          "quantity": 1500,
+          "unit_cost": 1,
+          "total": 1500,
+          "category": "model"
+        },
+        {
+          "component": "GPT-4.1 model input tokens (1M tokens @ 0.03/1K)",
+          "quantity": 1000000,
+          "unit_cost": 0.03,
+          "total": 30,
+          "category": "model"
+        },
+        {
+          "component": "GPT-4.1 model output tokens (0.5M tokens @ 0.06/1K)",
+          "quantity": 500000,
+          "unit_cost": 0.06,
+          "total": 30,
+          "category": "model"
+        }
+      ],
+      "optimization_tips": [
+        "Consolidate tool integrations if possible to reduce the number of active tools and save 5000 credits per tool per month.",
+        "Consider compressing or optimizing your knowledge base to fit within a smaller storage tier (e.g., Small/1GB) for a potential monthly saving of 400 credits.",
+        "Monitor and optimize token usage per query/session (e.g., through tighter prompts or context management) to lower API and model inference costs.",
+        "Review necessity of all tool connections: disabling rarely used tools reduces recurring monthly costs.",
+        "Schedule regular audits of agent and KB usage to find consolidation opportunities."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Credit Estimation Coordinator",
+      "timestamp": "2024-06-10T15:34:27Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"architecture_summary\": {\n      \"agent_count\": 3,\n      \"knowledge_base_count\": 1,\n      \"tools_count\": 4,\n      \"sessions_per_day\": 100,\n      \"queries_per_session\": 5\n    },\n    \"cost_breakdown\": {\n      \"creation_costs\": {\n        \"agents\": 3000,\n        \"knowledge_bases\": 500,\n        \"tools\": 4000,\n        \"total\": 7500\n      },\n      \"runtime_costs\": {\n        \"kb_storage\": 500,\n        \"tool_usage\": 20000,\n        \"total\": 20500\n      },\n      \"model_costs\": {\n        \"estimated_monthly_tokens\": 1500000,\n        \"estimated_monthly_cost\": 675\n      },\n      \"total_monthly\": 21175,\n      \"daily_average\": 705.83\n    },\n    \"itemized_breakdown\": [\n      {\n        \"component\": \"Agent creation\",\n        \"quantity\": 3,\n        \"unit_cost\": 1000,\n        \"total\": 3000,\n        \"category\": \"creation\"\n      },\n      {\n        \"component\": \"Knowledge base creation\",\n        \"quantity\": 1,\n        \"unit_cost\": 500,\n        \"total\": 500,\n        \"category\": \"creation\"\n      },\n      {\n        \"component\": \"Tool integration\",\n        \"quantity\": 4,\n        \"unit_cost\": 1000,\n        \"total\": 4000,\n        \"category\": \"creation\"\n      },\n      {\n        \"component\": \"Knowledge base monthly storage (Medium: 5GB)\",\n        \"quantity\": 5,\n        \"unit_cost\": 100,\n        \"total\": 500,\n        \"category\": \"runtime\"\n      },\n      {\n        \"component\": \"Monthly tool usage\",\n        \"quantity\": 4,\n        \"unit_cost\": 5000,\n        \"total\": 20000,\n        \"category\": \"runtime\"\n      },\n      {\n        \"component\": \"API calls (1 credit per 1000 tokens)\",\n        \"quantity\": 1500,\n        \"unit_cost\": 1,\n        \"total\": 1500,\n        \"category\": \"model\"\n      },\n      {\n        \"component\": \"GPT-4.1 model input tokens (1M tokens @ 0.03/1K)\",\n        \"quantity\": 1000000,\n        \"unit_cost\": 0.03,\n        \"total\": 30,\n        \"category\": \"model\"\n      },\n      {\n        \"component\": \"GPT-4.1 model output tokens (0.5M tokens @ 0.06/1K)\",\n        \"quantity\": 500000,\n        \"unit_cost\": 0.06,\n        \"total\": 30,\n        \"category\": \"model\"\n      }\n    ],\n    \"optimization_tips\": [\n      \"Consolidate tool integrations if possible to reduce the number of active tools and save 5000 credits per tool per month.\",\n      \"Consider compressing or optimizing your knowledge base to fit within a smaller storage tier (e.g., Small/1GB) for a potential monthly saving of 400 credits.\",\n      \"Monitor and optimize token usage per query/session (e.g., through tighter prompts or context management) to lower API and model inference costs.\",\n      \"Review necessity of all tool connections: disabling rarely used tools reduces recurring monthly costs.\",\n      \"Schedule regular audits of agent and KB usage to find consolidation opportunities.\"\n    ]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Credit Estimation Coordinator\",\n    \"timestamp\": \"2024-06-10T15:34:27Z\"\n  }\n}"
+}
